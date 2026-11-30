@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>隐私政策 · Veri Fin</title>
+    <meta
+      name="description"
+      content="Veri Fin 隐私政策：本地优先记账，不设账号、不含广告与统计 SDK，账目只保存在你的设备上。"
+    />
+    <link rel="canonical" href="https://verifin.talyra42.top/privacy.html" />
+    <link rel="icon" type="image/svg+xml" href="/brand/verifin-icon.svg" />
+    <style>
+      :root {
+        color-scheme: light;
+        --canvas: #f7f8f6;
+        --surface: #ffffff;
+        --ink: #151922;
+        --muted: #5f6878;
+        --line: #e4e9f1;
+        --brand: #346edb;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          color-scheme: dark;
+          --canvas: #0d1117;
+          --surface: #151a22;
+          --ink: #f2f5f9;
+          --muted: #9aa5b4;
+          --line: #29313d;
+          --brand: #7aa3f5;
+        }
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        -webkit-text-size-adjust: 100%;
+      }
+
+      body {
+        margin: 0;
+        background: var(--canvas);
+        color: var(--ink);
+        font-family:
+          'Inter Variable', 'PingFang SC', 'Hiragino Sans', 'Hiragino Sans GB', 'Yu Gothic',
+          'Microsoft YaHei', 'Noto Sans JP', 'Noto Sans SC', system-ui, sans-serif;
+        font-size: 16px;
+        line-height: 1.75;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .page {
+        max-width: 48rem;
+        margin: 0 auto;
+        padding: 3rem 1.25rem 5rem;
+      }
+
+      .back {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        color: var(--muted);
+        font-size: 0.875rem;
+        font-weight: 500;
+        text-decoration: none;
+      }
+
+      .back:hover {
+        color: var(--ink);
+      }
+
+      .eyebrow {
+        margin: 3rem 0 0;
+        color: var(--brand);
+        font-size: 0.75rem;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+      }
+
+      h1 {
+        margin: 0.75rem 0 0;
+        font-size: clamp(2rem, 6vw, 3rem);
+        font-weight: 800;
+        letter-spacing: -0.03em;
+        line-height: 1.15;
+      }
+
+      .updated {
+        margin: 1rem 0 0;
+        color: var(--muted);
+        font-size: 0.875rem;
+      }
+
+      .intro {
+        margin: 1.5rem 0 0;
+        border: 1px solid var(--line);
+        border-radius: 1.25rem;
+        background: var(--surface);
+        padding: 1rem 1.25rem;
+        color: var(--muted);
+        font-size: 0.875rem;
+        line-height: 1.7;
+      }
+
+      .sections {
+        margin-top: 3rem;
+      }
+
+      section {
+        margin-top: 2rem;
+      }
+
+      h2 {
+        margin: 0;
+        font-size: 1.125rem;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        line-height: 1.4;
+      }
+
+      section p {
+        margin: 0.75rem 0 0;
+        color: var(--muted);
+        font-size: 0.9375rem;
+        line-height: 1.85;
+      }
+
+      footer {
+        margin-top: 4rem;
+        border-top: 1px solid var(--line);
+        padding-top: 1.5rem;
+        color: var(--muted);
+        font-size: 0.8125rem;
+      }
+
+      footer a {
+        color: var(--muted);
+        text-decoration: none;
+      }
+
+      footer a:hover {
+        color: var(--ink);
+      }
+
+      @media (max-width: 640px) {
+        .page {
+          padding: 2rem 1.125rem 4rem;
+        }
+
+        .eyebrow {
+          margin-top: 2.25rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <a class="back" href="/">
+        <span aria-hidden="true">←</span>
+        返回首页
+      </a>
+
+      <p class="eyebrow">法律信息</p>
+      <h1>隐私政策</h1>
+      <p class="updated">最后更新：2026年9月8日</p>
+      <p class="intro">
+        本页内容与 Veri Fin 应用内发布的版本一致，便于在下载前核对数据如何处理。
+      </p>
+
+      <div class="sections">
+        <section>
+          <h2>一、我们不收集你的个人信息</h2>
+          <p>
+            Veri Fin（以下简称"本应用"）是一款完全免费、数据自主、本地优先的记账工具。我们高度重视你的隐私，本政策说明本应用如何处理你的信息。
+          </p>
+        </section>
+
+        <section>
+          <h2>二、数据存储与安全</h2>
+          <p>
+            本应用不设任何账号体系，无需注册或登录。你的全部记账数据（交易、账户、账本、预算、分类、个人资料等）仅保存在你设备的本地存储中，不会上传到任何服务器，我们也无法访问。
+          </p>
+        </section>
+
+        <section>
+          <h2>三、权限使用说明</h2>
+          <p>
+            你的账目数据以 SQLite 数据库形式存储在应用的私有目录，偏好设置以键值形式本地保存。这些数据不会离开你的设备，除非你主动导出备份文件。请妥善保管你自行导出的备份文件。
+          </p>
+          <p>本应用可能申请以下权限，均用于你主动触发的功能，且数据不出本机：</p>
+          <p>· 存储/文件访问：用于导出或导入 JSON 备份文件；</p>
+          <p>· 相册/相机：用于设置头像或账本封面（如你使用该功能）；</p>
+          <p>
+            · 网络：用于「检查更新」时访问 GitHub Release（只读取版本信息，不上传任何数据），以及你主动启用 AI 功能时访问你自行配置的服务端点（发送内容见下一节）。
+          </p>
+        </section>
+
+        <section>
+          <h2>四、AI 功能与第三方服务</h2>
+          <p>
+            AI 记账、截图识账与 AI 账目问答均为可选功能，只有你自行配置 OpenAI 兼容端点后才会启用。启用后：截图与图片始终留在设备上，文字识别在端上离线完成，只有识别出的文字或回答问题所需的只读账目摘要会发送到你所配置的端点；该端点如何处理数据由其运营方决定，请在使用前阅读其隐私政策。AI 记账只生成待确认草稿，必须经你确认后才落账；AI 查询工具全部只读，不能修改你的数据。AI 密钥仅保存在本机，不进入备份。
+          </p>
+        </section>
+
+        <section>
+          <h2>五、第三方共享</h2>
+          <p>
+            本应用不包含任何第三方广告、统计或追踪 SDK。除上述你自行配置的 AI 端点，以及你主动启用的 WebDAV 备份目标外，不会与任何第三方共享你的信息。
+          </p>
+        </section>
+
+        <section>
+          <h2>六、儿童隐私</h2>
+          <p>本应用不面向儿童收集任何信息；由于本应用不收集任何个人信息，一般不涉及儿童隐私风险。</p>
+        </section>
+
+        <section>
+          <h2>七、你的控制权</h2>
+          <p>
+            你对本地数据拥有完全控制权：可随时在应用内导出、导入或初始化（清空）全部数据。卸载应用即会删除设备上的应用数据。
+          </p>
+        </section>
+
+        <section>
+          <h2>八、政策更新</h2>
+          <p>
+            本政策如有更新，我们会在应用内更新版本与生效日期。继续使用即表示你接受更新后的政策。
+          </p>
+        </section>
+
+        <section>
+          <h2>九、联系我们</h2>
+          <p>如对隐私有任何疑问，可通过项目仓库（GitHub）的 Issue 与我们联系。</p>
+        </section>
+      </div>
+
+      <footer>
+        <p>© 2026 Veri Fin · <a href="/">verifin.talyra42.top</a></p>
+      </footer>
+    </main>
+  </body>
+</html>
