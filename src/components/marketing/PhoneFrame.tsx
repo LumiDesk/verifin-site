@@ -92,7 +92,12 @@ export function PhoneFrame({
   }, [displayed, setLoaded])
 
   return (
-    <div className={cn('rounded-[2rem] border-[4px] border-night bg-night p-[3px]', className)}>
+    <div
+      className={cn(
+        'rounded-[2rem] border-[4px] border-night bg-night p-[3px] ring-1 ring-line',
+        className,
+      )}
+    >
       <div className="relative aspect-[1180/2556] overflow-hidden rounded-[1.65rem] bg-night">
         {!loaded ? (
           <div aria-hidden="true" className="image-skeleton absolute inset-0 bg-night-card">

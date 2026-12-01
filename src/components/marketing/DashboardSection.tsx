@@ -37,7 +37,7 @@ export function DashboardSection() {
             </ul>
           </div>
 
-          <div className="mx-auto w-full max-w-[380px] border border-line bg-surface p-6 sm:p-8">
+          <div className="mx-auto w-full max-w-[340px]">
             <PhoneFrame
               src={screenshotSrc('reports', resolvedTheme)}
               alt={screen?.alt ?? ''}

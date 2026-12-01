@@ -13,7 +13,7 @@ function HeroShowcase() {
   const screen = content.screens.items[0]
 
   return (
-    <div className="mx-auto w-full max-w-[360px] border border-line bg-surface p-6 sm:p-8 lg:max-w-[400px]">
+    <div className="mx-auto w-full max-w-[320px]">
       <PhoneFrame
         src={`/screenshots/home-${resolvedTheme}.jpg`}
         alt={screen?.alt ?? ''}

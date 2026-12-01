@@ -120,7 +120,7 @@ export function DownloadSection() {
                 </ButtonLink>
               ) : null}
 
-              <div className="inline-flex max-w-full flex-wrap items-center gap-x-3 gap-y-2 border border-line px-3 py-2">
+              <div className="inline-flex min-h-11 max-w-full flex-wrap items-center gap-x-3 gap-y-1 border border-line px-3 py-2 sm:h-11 sm:flex-nowrap sm:py-0">
                 <span className="inline-flex items-center gap-2 font-mono text-xs text-ink">
                   <StatusIcon
                     className={cn('h-3.5 w-3.5 text-muted', status === 'loading' && 'animate-spin')}
