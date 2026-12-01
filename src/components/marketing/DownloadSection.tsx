@@ -5,12 +5,13 @@ import {
   Globe2,
   LoaderCircle,
   MapPin,
+  Play,
   Smartphone,
   type LucideIcon,
 } from 'lucide-react'
 import type { ComponentType } from 'react'
 import { site } from '../../content/site'
-import type { DownloadSourceId } from '../../content/types'
+import type { DownloadSource, DownloadSourceId } from '../../content/types'
 import { useContent } from '../../features/locale/useContent'
 import { useLocale } from '../../features/locale/locale-context'
 import { useLatestRelease } from '../../features/releases/useLatestRelease'
@@ -24,11 +25,17 @@ import { Section } from '../ui/Section'
 type SourceIcon = ComponentType<{ className?: string }>
 
 const sourceLinks: Record<DownloadSourceId, string> = {
+  googlePlay: site.googlePlay,
   pgyer: site.pgyer,
   github: site.releases,
 }
 
+function GooglePlayIcon({ className }: { className?: string }) {
+  return <Play className={className} fill="currentColor" aria-hidden="true" />
+}
+
 const sourceIcons: Record<DownloadSourceId, SourceIcon> = {
+  googlePlay: GooglePlayIcon,
   pgyer: MapPin,
   github: GitHubIcon,
 }
@@ -42,11 +49,17 @@ const sourceStyles: Record<
     arrow: string
   }
 > = {
-  pgyer: {
-    card: 'border-mint/25 bg-[linear-gradient(135deg,rgb(0_196_182_/_0.12),rgb(255_255_255_/_0.035))] hover:border-mint/45 hover:bg-[linear-gradient(135deg,rgb(0_196_182_/_0.16),rgb(255_255_255_/_0.05))]',
-    icon: 'bg-mint/10 text-mint',
+  googlePlay: {
+    card: 'border-mint/35 bg-[linear-gradient(135deg,rgb(0_196_182_/_0.22),rgb(52_110_219_/_0.14))] hover:border-mint/55 hover:bg-[linear-gradient(135deg,rgb(0_196_182_/_0.28),rgb(52_110_219_/_0.18))]',
+    icon: 'bg-mint/15 text-mint',
     meta: 'text-mint',
     arrow: 'text-mint',
+  },
+  pgyer: {
+    card: 'border-white/10 bg-white/[0.04] hover:border-coffee/35 hover:bg-white/[0.065]',
+    icon: 'bg-coffee/10 text-coffee',
+    meta: 'text-coffee',
+    arrow: 'text-white/50',
   },
   github: {
     card: 'border-white/10 bg-white/[0.04] hover:border-sky/30 hover:bg-white/[0.065]',
@@ -57,6 +70,106 @@ const sourceStyles: Record<
 }
 
 const fallbackIcon: LucideIcon = Globe2
+
+function SourceCard({ source }: { source: DownloadSource }) {
+  const Icon = sourceIcons[source.id] ?? fallbackIcon
+  const styles = sourceStyles[source.id]
+  const featured = source.id === 'googlePlay'
+
+  if (featured) {
+    return (
+      <a
+        href={sourceLinks[source.id]}
+        target="_blank"
+        rel="noreferrer"
+        className={cn(
+          'group relative flex flex-col gap-5 overflow-hidden rounded-2xl border p-5 transition-[background-color,border-color,transform,box-shadow] duration-300 hover:-translate-y-0.5 hover:shadow-[0_24px_50px_-36px_rgb(0_0_0_/_0.8)] motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:col-span-2 sm:flex-row sm:items-center sm:justify-between sm:p-6',
+          styles.card,
+        )}
+      >
+        <div className="flex items-start gap-4">
+          <span
+            className={cn(
+              'inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-xl',
+              styles.icon,
+            )}
+          >
+            <Icon className="h-5 w-5" aria-hidden="true" />
+          </span>
+          <div>
+            <div className="flex flex-wrap items-center gap-2">
+              <p className="text-lg font-bold tracking-[-0.02em] text-white">{source.label}</p>
+              {source.badge ? (
+                <Badge tone="mint" className="shrink-0">
+                  {source.badge}
+                </Badge>
+              ) : null}
+            </div>
+            <p className={cn('mt-1 text-xs font-semibold', styles.meta)}>{source.meta}</p>
+            <p className="mt-3 max-w-xl text-sm leading-6 text-white/60">{source.description}</p>
+          </div>
+        </div>
+
+        <span className="inline-flex shrink-0 items-center gap-2 rounded-full border border-white/10 bg-white/[0.06] px-4 py-2.5 text-xs font-semibold text-white/85 transition-colors group-hover:border-white/20 group-hover:bg-white/[0.09]">
+          {source.cta}
+          <ArrowUpRight
+            className={cn(
+              'h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5',
+              styles.arrow,
+            )}
+            aria-hidden="true"
+          />
+        </span>
+      </a>
+    )
+  }
+
+  return (
+    <a
+      href={sourceLinks[source.id]}
+      target="_blank"
+      rel="noreferrer"
+      className={cn(
+        'group relative flex min-h-[230px] flex-col overflow-hidden rounded-2xl border p-5 transition-[background-color,border-color,transform,box-shadow] duration-300 hover:-translate-y-0.5 hover:shadow-[0_24px_50px_-36px_rgb(0_0_0_/_0.8)] motion-reduce:transition-none motion-reduce:hover:translate-y-0',
+        styles.card,
+      )}
+    >
+      <div className="flex items-start justify-between gap-4">
+        <span
+          className={cn(
+            'inline-flex h-11 w-11 items-center justify-center rounded-xl',
+            styles.icon,
+          )}
+        >
+          <Icon className="h-5 w-5" aria-hidden="true" />
+        </span>
+        <ArrowUpRight
+          className={cn(
+            'h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5',
+            styles.arrow,
+          )}
+          aria-hidden="true"
+        />
+      </div>
+
+      <div className="mt-5">
+        <p className="text-lg font-bold tracking-[-0.02em] text-white">{source.label}</p>
+        <p className={cn('mt-1 text-xs font-semibold', styles.meta)}>{source.meta}</p>
+      </div>
+
+      <p className="mt-3 flex-1 text-sm leading-6 text-white/60">{source.description}</p>
+
+      <div className="mt-5 flex items-center justify-between gap-3 border-t border-white/10 pt-4">
+        <span className="text-xs font-semibold text-white/80">{source.cta}</span>
+        {source.badge ? (
+          <Badge tone="mint" className="shrink-0">
+            {source.badge}
+          </Badge>
+        ) : null}
+      </div>
+    </a>
+  )
+}
 
 export function DownloadSection() {
   const { locale } = useLocale()
@@ -132,61 +245,9 @@ export function DownloadSection() {
             </div>
 
             <div className="mt-6 grid gap-3 sm:grid-cols-2">
-              {content.download.sources.map((source) => {
-                const Icon = sourceIcons[source.id] ?? fallbackIcon
-                const styles = sourceStyles[source.id]
-
-                return (
-                  <a
-                    key={source.id}
-                    href={sourceLinks[source.id]}
-                    target="_blank"
-                    rel="noreferrer"
-                    className={cn(
-                      'group relative flex min-h-[230px] flex-col overflow-hidden rounded-2xl border p-5 transition-[background-color,border-color,transform,box-shadow] duration-300 hover:-translate-y-0.5 hover:shadow-[0_24px_50px_-36px_rgb(0_0_0_/_0.8)] motion-reduce:transition-none motion-reduce:hover:translate-y-0',
-                      styles.card,
-                    )}
-                  >
-                    <div className="flex items-start justify-between gap-4">
-                      <span
-                        className={cn(
-                          'inline-flex h-11 w-11 items-center justify-center rounded-xl',
-                          styles.icon,
-                        )}
-                      >
-                        <Icon className="h-5 w-5" aria-hidden="true" />
-                      </span>
-                      <ArrowUpRight
-                        className={cn(
-                          'h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5',
-                          styles.arrow,
-                        )}
-                        aria-hidden="true"
-                      />
-                    </div>
-
-                    <div className="mt-5">
-                      <p className="text-lg font-bold tracking-[-0.02em] text-white">
-                        {source.label}
-                      </p>
-                      <p className={cn('mt-1 text-xs font-semibold', styles.meta)}>{source.meta}</p>
-                    </div>
-
-                    <p className="mt-3 flex-1 text-sm leading-6 text-white/60">
-                      {source.description}
-                    </p>
-
-                    <div className="mt-5 flex items-center justify-between gap-3 border-t border-white/10 pt-4">
-                      <span className="text-xs font-semibold text-white/80">{source.cta}</span>
-                      {source.badge ? (
-                        <Badge tone="mint" className="shrink-0">
-                          {source.badge}
-                        </Badge>
-                      ) : null}
-                    </div>
-                  </a>
-                )
-              })}
+              {content.download.sources.map((source) => (
+                <SourceCard key={source.id} source={source} />
+              ))}
             </div>
 
             <p className="mt-5 text-xs leading-6 text-white/45">{content.download.sourcesNote}</p>

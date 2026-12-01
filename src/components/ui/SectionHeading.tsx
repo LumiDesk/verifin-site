@@ -22,10 +22,12 @@ export function SectionHeading({
       {eyebrow ? (
         <p
           className={cn(
-            'text-xs font-semibold tracking-[0.14em]',
+            'inline-flex items-center gap-2 text-xs font-semibold tracking-[0.14em]',
             inverted ? 'text-mint' : 'text-brand',
+            align === 'center' && 'justify-center',
           )}
         >
+          <span className="h-px w-5 bg-current opacity-50" aria-hidden="true" />
           {eyebrow}
         </p>
       ) : null}

@@ -5,7 +5,7 @@ export const zh = {
     home: {
       title: 'Veri Fin — 完全免费、本地优先的 Android 记账应用',
       description:
-        'Veri Fin 是一款完全免费、无账号、无广告的 Android 记账应用。账本保存在本地，支持多账本、多币种、预算、资产、AI 记账与加密备份。',
+        'Veri Fin 是一款已上架 Google Play、完全免费、无账号、无广告的 Android 记账应用。账本保存在本地，支持多账本、多币种、预算、资产、AI 记账与加密备份。',
     },
     notFound: {
       title: '页面不存在 · Veri Fin',
@@ -45,7 +45,7 @@ export const zh = {
     settings: '语言设置',
   },
   hero: {
-    badge: 'Android · 完全免费 · 本地优先',
+    badge: 'Google Play 已上架 · 完全免费 · 本地优先',
     titleLead: '把账记清楚，',
     titleAccent: '把数据留给自己。',
     description:
@@ -70,7 +70,7 @@ export const zh = {
     title: '想到就记，三秒落账。',
     description: '把输入成本降到最低，才更愿意坚持记下去。',
     exampleLabel: '示例',
-    note: 'AI 记账与截图识账均为可选能力，需要你自己配置服务商；所有结果都会先进入待确认草稿。',
+    note: 'AI 记账与图片识账均为可选能力，需要你自己配置服务商；图片会发送给你选择的视觉模型，所有结果都会先进入待确认草稿。',
     items: [
       {
         key: 'math',
@@ -86,9 +86,10 @@ export const zh = {
       },
       {
         key: 'ocr',
-        title: '截图识账',
-        description: '账单截图交给本机离线 OCR，原图不上传；需要时再由你配置的 AI 解析。',
-        example: '截图 → 本机识别 → 待确认草稿',
+        title: '图片识账',
+        description:
+          '选择账单截图，压缩后发送到你配置的视觉模型，解析成待确认草稿；图片不会保存在应用里。',
+        example: '截图 → 视觉模型 → 待确认草稿',
       },
     ],
   },
@@ -123,8 +124,8 @@ export const zh = {
       webdav: 'WebDAV 备份',
       webdavDetail: '你选择的目录与口令',
       ai: 'AI 服务',
-      aiDetail: '你自己配置的兼容端点',
-      note: '截图文字在本机离线识别，原图不上传；AI 只收到必要的识别文本或账目摘要。',
+      aiDetail: '你自己配置的兼容端点（图片识账会发送压缩后的图片）',
+      note: '图片识账会把压缩后的图片发送到你配置的视觉模型；图片不落库，只生成待确认草稿。AI 查询只发送回答问题所需的只读账目摘要。',
     },
     stats: [{ label: '账号' }, { label: '广告' }, { label: '遥测' }],
   },
@@ -190,7 +191,12 @@ export const zh = {
       {
         question: 'Veri Fin 支持哪些平台？',
         answer:
-          '目前只正式交付 Android 应用。官网提供的 GitHub Releases 安装包为 arm64-v8a APK；如果后续通过 Google Play 分发，安装包会按设备架构分发（以实际上架状态为准）。',
+          '目前正式提供 Android 应用，已上架 Google Play，同时保留 GitHub Releases 的 arm64-v8a APK。Google Play 使用 AAB 按设备架构分发并负责更新；GitHub 版可在应用内检查版本，发现更新后跳转 Release 页面。',
+      },
+      {
+        question: 'Google Play 版和 GitHub 版有什么区别？',
+        answer:
+          '是同一个应用、同一签名。Google Play 版由商店自动更新；GitHub 版提供 arm64-v8a APK，可在应用内检查版本后跳转 Release 页面。两个渠道可以直接覆盖安装，切换前建议先导出备份。',
       },
       {
         question: '真的完全免费吗？',
@@ -213,9 +219,9 @@ export const zh = {
           '不是必需，你完全可以不配置 AI。启用 AI 记账或 AI 财务助手时，需要自行提供兼容服务商的 API Key；调用费用由对应服务商收取，Veri Fin 不代收。AI 只会生成待确认草稿或只读回答。',
       },
       {
-        question: '截图识账会上传原图吗？',
+        question: '图片识账会上传图片吗？',
         answer:
-          '不会。截图中的文字识别在设备本地离线完成，原图不会上传。只有识别出的文字会在你启用 AI 解析时，发送到你配置的服务端点。',
+          '会发送压缩后的图片，但只在你主动选择或分享图片时。图片发送到你配置的视觉模型，应用本身不保存图片；识别结果只生成待确认草稿，不会静默落账。',
       },
       {
         question: '支持多币种和离线汇率吗？',
@@ -233,10 +239,11 @@ export const zh = {
     eyebrow: '下载',
     titleLead: '你的下一本账，',
     titleAccent: '从这里开始。',
-    description: '完全免费，下载即用。无需注册，也没有广告；账本从第一天起就保存在你自己的手机里。',
+    description:
+      '已上架 Google Play，也提供国内与 GitHub 入口。完全免费，下载即用，无需注册，也没有广告。',
     loadingShort: '读取中…',
     versionLoading: '正在获取最新稳定版…',
-    versionError: '暂时无法读取版本信息，仍可前往 GitHub 下载。',
+    versionError: '暂时无法读取版本信息，仍可前往 Google Play 或 GitHub 下载。',
     product: 'Veri Fin for Android',
     productTagline: '本地优先 · 完全免费',
     labels: {
@@ -246,11 +253,19 @@ export const zh = {
       arch: '架构',
     },
     archValue: 'arm64-v8a',
-    note: 'GitHub 自分发版只提供 arm64-v8a APK；极老的 32 位设备无法安装。',
+    note: 'Google Play 使用 AAB 按设备架构分发；GitHub 自分发版只提供 arm64-v8a APK，极老的 32 位设备无法安装。',
     sourcesEyebrow: '下载来源',
     sourcesTitle: '选一个更顺手的入口。',
-    sourcesHint: '同一款 Veri Fin，两种获取方式',
+    sourcesHint: 'Google Play、国内下载或 GitHub Releases',
     sources: [
+      {
+        id: 'googlePlay',
+        label: 'Google Play',
+        meta: '全球 · 商店自动更新',
+        description: '从 Google Play 安装，由商店按设备架构分发并自动更新。',
+        cta: '前往 Google Play',
+        badge: '推荐',
+      },
       {
         id: 'pgyer',
         label: '国内下载',
@@ -268,7 +283,7 @@ export const zh = {
       },
     ],
     sourcesNote:
-      '国内入口由蒲公英提供安装页；版本、安装包与页面说明以对应来源为准。更多下载来源会陆续补充。',
+      'Google Play 版本由商店负责更新；国内入口由蒲公英提供安装页；GitHub 版提供 arm64-v8a APK。版本、安装包与页面说明以对应来源为准。',
   },
   footer: {
     description: '完全免费、无账号、本地优先的 Android 记账应用。你的账本，保存在你自己的手机里。',
@@ -281,6 +296,7 @@ export const zh = {
       screens: '界面',
       faq: '常见问题',
       download: '下载',
+      googlePlay: 'Google Play',
       github: 'GitHub',
       releases: '版本发布',
       issues: '问题反馈',
@@ -314,11 +330,11 @@ export const zh = {
         },
         {
           heading: '三、权限使用说明',
-          body: '你的账目数据以 SQLite 数据库形式存储在应用的私有目录，偏好设置以键值形式本地保存。这些数据不会离开你的设备，除非你主动导出备份文件。请妥善保管你自行导出的备份文件。\n\n本应用可能申请以下权限，均用于你主动触发的功能，且数据不出本机：\n· 存储/文件访问：用于导出或导入 JSON 备份文件；\n· 相册/相机：用于设置头像或账本封面（如你使用该功能）；\n· 网络：用于「检查更新」时访问 GitHub Release（只读取版本信息，不上传任何数据），以及你主动启用 AI 功能时访问你自行配置的服务端点（发送内容见下一节）。',
+          body: '你的账目数据以 SQLite 数据库形式存储在应用的私有目录，偏好设置以键值形式本地保存。这些数据不会离开你的设备，除非你主动导出备份文件。请妥善保管你自行导出的备份文件。\n\n本应用可能申请以下权限，均用于你主动触发的功能；涉及网络的功能见下一节：\n· 存储/文件访问：用于导出或导入 JSON 备份文件；\n· 相册/相机：用于设置头像、账本封面、图片附件，或你主动选择图片进行图片识账；\n· 网络：用于「检查更新」时访问 GitHub Release（只读取版本信息，不上传任何数据），以及你主动启用 AI 功能时访问你自行配置的服务端点（发送内容见下一节）。',
         },
         {
           heading: '四、AI 功能与第三方服务',
-          body: 'AI 记账、截图识账与 AI 账目问答均为可选功能，只有你自行配置 OpenAI 兼容端点后才会启用。启用后：截图与图片始终留在设备上，文字识别在端上离线完成，只有识别出的文字或回答问题所需的只读账目摘要会发送到你所配置的端点；该端点如何处理数据由其运营方决定，请在使用前阅读其隐私政策。AI 记账只生成待确认草稿，必须经你确认后才落账；AI 查询工具全部只读，不能修改你的数据。AI 密钥仅保存在本机，不进入备份。',
+          body: 'AI 记账、图片识账与 AI 账目问答均为可选功能，只有你自行配置 OpenAI 兼容端点后才会启用。启用后：你主动选择的图片、输入的文字，以及回答问题所需的只读账目摘要会发送到你所配置的端点；该端点如何处理数据由其运营方决定，请在使用前阅读其隐私政策。图片识账本身不会把图片写入账目或附件，图片仅用于本次识别；如你在记账页手动把图片添加为附件，则按附件存储规则保存。AI 记账只生成待确认草稿，必须经你确认后才落账；AI 查询工具全部只读，不能修改你的数据。AI 密钥仅保存在本机，不进入备份。',
         },
         {
           heading: '五、第三方共享',

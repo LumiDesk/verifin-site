@@ -66,14 +66,15 @@ src/
 
 页面竖向滚动条使用 `CustomScrollbar` 自绘，支持拖拽、轨道点击、键盘方向键/PageUp/PageDown/Home/End；触屏和小于 768px 的布局不显示自绘条。
 
-法务文本来自 Veri Fin 应用内 `lib/app/legal_content.dart`，当前生效日期为 `2026-09-08`。如应用内文本更新，需要同步该文件并更新 `legalUpdatedAt`。
+法务文本来自 Veri Fin 应用内 `lib/app/legal_content.dart`，当前生效日期为 `2026-11-28`。如应用内文本更新，需要同步该文件并更新 `legalUpdatedAt`。
 
 英文和日文法务文本为翻译稿，页面会提示以应用内中文原文为准。修改中文法务条款时必须同步三种语言。
 
 ## 下载来源与 GitHub Releases
 
-下载区提供两个入口：
+下载区提供三个入口：
 
+- Google Play：[play.google.com](https://play.google.com/store/apps/details?id=top.talyra42.verifin)
 - 国内下载：[蒲公英](https://www.pgyer.com/verifin)
 - 全球下载：[GitHub Releases](https://github.com/LumiDesk/verifin/releases)
 
@@ -122,6 +123,7 @@ chore: 更新依赖
 ## 相关链接
 
 - [Veri Fin 应用仓库](https://github.com/LumiDesk/verifin)
+- [Google Play](https://play.google.com/store/apps/details?id=top.talyra42.verifin)
 - [GitHub Releases](https://github.com/LumiDesk/verifin/releases)
 - [蒲公英国内下载](https://www.pgyer.com/verifin)
 - [问题反馈](https://github.com/LumiDesk/verifin/issues)

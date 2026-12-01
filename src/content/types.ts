@@ -40,7 +40,7 @@ export interface LegalDocument {
   }>
 }
 
-export type DownloadSourceId = 'pgyer' | 'github'
+export type DownloadSourceId = 'googlePlay' | 'pgyer' | 'github'
 
 export interface DownloadSource {
   id: DownloadSourceId
@@ -200,6 +200,7 @@ export interface SiteContent {
       screens: string
       faq: string
       download: string
+      googlePlay: string
       github: string
       releases: string
       issues: string

@@ -1,4 +1,4 @@
-import { ArrowDown, Coins, Database, Download, ShieldCheck } from 'lucide-react'
+import { ArrowDown, Coins, Database, Download, Play, ShieldCheck } from 'lucide-react'
 import { useContent } from '../../features/locale/useContent'
 import { useLocale } from '../../features/locale/locale-context'
 import { useTheme } from '../../features/theme/theme-context'
@@ -78,7 +78,7 @@ export function Hero() {
         <div className="grid items-center gap-10 pt-14 pb-16 sm:pt-20 lg:grid-cols-[0.94fr_1.06fr] lg:gap-8 lg:pb-24">
           <div className="relative z-10 max-w-[620px]">
             <Badge className="border-brand/15 bg-brand/[0.06] text-brand">
-              <span className="h-1.5 w-1.5 rounded-full bg-mint" aria-hidden="true" />
+              <Play className="h-3 w-3 fill-mint text-mint" aria-hidden="true" />
               {content.hero.badge}
             </Badge>
 

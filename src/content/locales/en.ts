@@ -5,7 +5,7 @@ export const en = {
     home: {
       title: 'Veri Fin — Free, local-first Android bookkeeping',
       description:
-        'Veri Fin is a completely free Android bookkeeping app with no account and no ads. Your ledger stays on your phone, with multiple ledgers, currencies, budgets, assets, AI entry and encrypted backups.',
+        'Veri Fin is a completely free Android bookkeeping app, now on Google Play, with no account and no ads. Your ledger stays on your phone, with multiple ledgers, currencies, budgets, assets, AI entry and encrypted backups.',
     },
     notFound: {
       title: 'Page not found · Veri Fin',
@@ -46,7 +46,7 @@ export const en = {
     settings: 'Language settings',
   },
   hero: {
-    badge: 'Android · Completely free · Local-first',
+    badge: 'Now on Google Play · Completely free · Local-first',
     titleLead: 'Keep your books clear,',
     titleAccent: 'keep your data yours.',
     description:
@@ -71,7 +71,7 @@ export const en = {
     title: 'Think it. Log it in seconds.',
     description: 'Lower the cost of entry, and keeping a ledger becomes easier.',
     exampleLabel: 'Example',
-    note: 'AI entry and receipt OCR are optional and require your own provider. Every result becomes a draft you confirm first.',
+    note: 'AI entry and image-based entry are optional and require your own provider. Selected images are sent to the vision model you configure, and every result becomes a draft you confirm first.',
     items: [
       {
         key: 'math',
@@ -89,10 +89,10 @@ export const en = {
       },
       {
         key: 'ocr',
-        title: 'Turn screenshots into entries',
+        title: 'Log from an image',
         description:
-          'Receipt text is recognized offline on your device; the image never leaves it. AI parses the text only if you enable it.',
-        example: 'Screenshot → On-device OCR → Draft to confirm',
+          'Pick a receipt screenshot; the compressed image goes to the vision model you configure and comes back as a draft. The image is not stored in the app.',
+        example: 'Screenshot → Vision model → Draft to confirm',
       },
     ],
   },
@@ -128,8 +128,8 @@ export const en = {
       webdav: 'WebDAV backup',
       webdavDetail: 'Your chosen folder and credentials',
       ai: 'AI service',
-      aiDetail: 'The compatible endpoint you configure',
-      note: 'Text recognition happens offline on your device; images are never uploaded. AI receives only the recognized text or ledger summaries it needs.',
+      aiDetail: 'The compatible endpoint you configure (image entry sends the compressed image)',
+      note: 'Image entry sends the compressed image to the vision model you configure; the image is not stored, and the result is only a draft. AI queries send only the read-only ledger summary needed to answer.',
     },
     stats: [{ label: 'Accounts' }, { label: 'Ads' }, { label: 'Telemetry' }],
   },
@@ -203,7 +203,12 @@ export const en = {
       {
         question: 'Which platforms does Veri Fin support?',
         answer:
-          'Only the Android app is officially delivered today. The GitHub Releases package on this site is an arm64-v8a APK. If the app is later distributed through Google Play, packages will be delivered according to device architecture (subject to actual store availability).',
+          'The Android app is available now on Google Play, with arm64-v8a APKs also published on GitHub Releases. Google Play delivers an AAB matched to each device and handles updates; the GitHub build can check for a new version in the app and open the release page.',
+      },
+      {
+        question: 'What is the difference between the Google Play and GitHub builds?',
+        answer:
+          'They are the same app with the same signature. Google Play updates automatically; the GitHub build is an arm64-v8a APK that can check for a new version and open the release page. You can install either over the other; exporting a backup before switching is still recommended.',
       },
       {
         question: 'Is it really completely free?',
@@ -226,9 +231,9 @@ export const en = {
           'No, AI is not required, and you can leave it unconfigured. To use AI entry or the AI finance assistant, you provide an API key from a compatible provider; that provider charges for usage, and Veri Fin does not collect the fee. AI only creates drafts for confirmation or read-only answers.',
       },
       {
-        question: 'Are original screenshots uploaded for receipt OCR?',
+        question: 'Are images uploaded for image-based entry?',
         answer:
-          'No. Text in screenshots is recognized offline on your device, and the original image is never uploaded. Only the recognized text is sent to the endpoint you configure when you enable AI parsing.',
+          'Yes—but only when you choose or share an image. The compressed image is sent to the vision model you configure, and the app does not store it. The result is only a draft for you to confirm; nothing is saved silently.',
       },
       {
         question: 'Are multiple currencies and offline exchange rates supported?',
@@ -247,11 +252,11 @@ export const en = {
     titleLead: 'Your next ledger',
     titleAccent: 'starts here.',
     description:
-      'Completely free and ready to use. No sign-up and no ads; from day one, your ledger stays on your phone.',
+      'Available now on Google Play, with a China download page and GitHub Releases as alternatives. Completely free, no sign-up and no ads.',
     loadingShort: 'Loading…',
     versionLoading: 'Fetching the latest stable release…',
     versionError:
-      'Version information is unavailable right now. You can still download from GitHub.',
+      'Version information is unavailable right now. You can still download from Google Play or GitHub.',
     product: 'Veri Fin for Android',
     productTagline: 'Local-first · Completely free',
     labels: {
@@ -261,17 +266,19 @@ export const en = {
       arch: 'Architecture',
     },
     archValue: 'arm64-v8a',
-    note: 'GitHub self-distributed builds provide only arm64-v8a APKs. Very old 32-bit devices cannot install them.',
+    note: 'Google Play delivers an AAB matched to each device; GitHub self-distributed builds provide only arm64-v8a APKs. Very old 32-bit devices cannot install them.',
     sourcesEyebrow: 'Download sources',
     sourcesTitle: 'Pick the route that fits your network.',
-    sourcesHint: 'The same Veri Fin, two ways to get it',
+    sourcesHint: 'Google Play, a China download page, or GitHub Releases',
     sources: [
       {
-        id: 'github',
-        label: 'GitHub Releases',
-        meta: 'Global · Official builds',
-        description: 'Browse releases and APKs directly on GitHub.',
-        cta: 'Open GitHub',
+        id: 'googlePlay',
+        label: 'Google Play',
+        meta: 'Global · Store updates',
+        description:
+          'Install from Google Play; the store delivers the right build for your device and handles updates.',
+        cta: 'Open Google Play',
+        badge: 'Recommended',
       },
       {
         id: 'pgyer',
@@ -281,9 +288,16 @@ export const en = {
         cta: 'Open Pgyer',
         badge: 'Faster in China',
       },
+      {
+        id: 'github',
+        label: 'GitHub Releases',
+        meta: 'Global · Official builds',
+        description: 'Browse releases and APKs directly on GitHub.',
+        cta: 'Open GitHub',
+      },
     ],
     sourcesNote:
-      'Pgyer provides the download page for the China entry. Version and package details on each source remain authoritative. More download sources will be added over time.',
+      'Google Play handles updates for its build; Pgyer provides the China download page; GitHub builds are arm64-v8a APKs. Version and package details on each source remain authoritative.',
   },
   footer: {
     description:
@@ -297,6 +311,7 @@ export const en = {
       screens: 'Screens',
       faq: 'FAQ',
       download: 'Download',
+      googlePlay: 'Google Play',
       github: 'GitHub',
       releases: 'Releases',
       issues: 'Report an issue',
@@ -334,11 +349,11 @@ export const en = {
         },
         {
           heading: '3. Permissions',
-          body: 'Your bookkeeping data is stored as a SQLite database in the App’s private directory, and preferences are stored locally as key-value pairs. This data does not leave your device unless you actively export a backup file. Please keep any backup files you export safe.\n\nThe App may request the following permissions. Each is used only for a feature you trigger, and the data stays on your device:\n· Storage/file access: to export or import JSON backup files;\n· Photos/camera: to set a profile picture or ledger cover (if you use that feature);\n· Network: to access GitHub Releases when you choose “Check for updates” (reading version information only, without uploading any data), and to access the service endpoint you configure when you actively enable AI features (see the next section for what is sent).',
+          body: 'Your bookkeeping data is stored as a SQLite database in the App’s private directory, and preferences are stored locally as key-value pairs. This data does not leave your device unless you actively export a backup file. Please keep any backup files you export safe.\n\nThe App may request the following permissions. Each is used only for a feature you trigger; see the next section for network-related features:\n· Storage/file access: to export or import JSON backup files;\n· Photos/camera: to set a profile picture, ledger cover or image attachments, or to recognize an image you choose;\n· Network: to access GitHub Releases when you choose “Check for updates” (reading version information only, without uploading any data), and to access the service endpoint you configure when you actively enable AI features (see the next section for what is sent).',
         },
         {
           heading: '4. AI features and third-party services',
-          body: 'AI entry, screenshot recognition and AI ledger Q&A are optional features and are enabled only after you configure an OpenAI-compatible endpoint. Once enabled, screenshots and images always stay on your device, text recognition is performed offline on the device, and only the recognized text or the read-only ledger summary needed to answer a question is sent to the endpoint you configure. How that endpoint handles data is determined by its operator; please read its privacy policy before use. AI entry only creates drafts for confirmation and records nothing until you confirm. AI query tools are all read-only and cannot modify your data. AI keys are stored only on your device and are not included in backups.',
+          body: 'AI entry, image-based entry and AI ledger Q&A are optional features and are enabled only after you configure an OpenAI-compatible endpoint. Once enabled, the images you choose, the text you enter, and the read-only ledger summary needed to answer a question are sent to the endpoint you configure. How that endpoint handles data is determined by its operator; please read its privacy policy before use. Image-based entry does not write the image into your ledger or attachments; the image is used only for that recognition. If you manually add an image as an attachment on the entry page, it is stored under the attachment rules. AI entry only creates drafts for confirmation and records nothing until you confirm. AI query tools are all read-only and cannot modify your data. AI keys are stored only on your device and are not included in backups.',
         },
         {
           heading: '5. Third-party sharing',

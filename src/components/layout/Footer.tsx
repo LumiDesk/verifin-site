@@ -25,6 +25,7 @@ export function Footer() {
     {
       title: content.footer.resourceTitle,
       links: [
+        { label: content.footer.links.googlePlay, href: site.googlePlay, external: true },
         { label: content.footer.links.github, href: site.github, external: true },
         { label: content.footer.links.releases, href: site.releases, external: true },
         { label: content.footer.links.issues, href: site.issues, external: true },

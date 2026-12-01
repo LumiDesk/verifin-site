@@ -169,13 +169,13 @@ src/
 写作原则：
 
 - 只写可验证事实，不虚构用户评价、媒体背书、下载量或“千万用户”。
-- 明确产品边界：仅 Android；GitHub 自分发 APK 为 arm64-v8a；AI、WebDAV 均为可选且由用户配置。
+- 明确产品边界：仅 Android、已上架 Google Play；GitHub 自分发 APK 为 arm64-v8a；AI、WebDAV 均为可选且由用户配置。
 - 不把第三方品牌 Logo 用于暗示官方合作；当前导入来源使用文字徽章。
 - 品牌正文统一写 `Veri Fin`；域名和仓库使用 `verifin`。
 
 法务文本：
 
-- 当前内容来自应用仓库 `lib/app/legal_content.dart`，生效日期 `2026-09-08`。
+- 当前内容来自应用仓库 `lib/app/legal_content.dart`，生效日期 `2026-11-28`。
 - 不要自行改写法律措辞。更新时同步 `legalUpdatedAt`，并让用户确认。
 - 英文/日文法务文本是翻译稿，页面必须显示“以中文原文为准”的说明；修改中文法务时必须同步三语。
 - 已知待核对项：隐私政策仍写“JSON 备份文件”，而当前应用说明使用 zip / `.verifin`；未经用户确认不要擅自修改。
@@ -187,13 +187,13 @@ src/
 - `src/lib/github.ts`：axios 实例与类型
 - `src/features/releases/useLatestRelease.ts`：请求、缓存、APK 选择
 - `src/components/marketing/DownloadSection.tsx`：下载 UI
-- `src/content/site.ts`：GitHub 与蒲公英链接
+- `src/content/site.ts`：GitHub、蒲公英与 Google Play 链接
 
 下载来源：
 
-- 当前提供 GitHub Releases 和蒲公英（`https://www.pgyer.com/verifin`）两个入口。
+- 当前提供 Google Play、GitHub Releases 和蒲公英（`https://www.pgyer.com/verifin`）三个入口；Google Play 是推荐入口，蒲公英是面向国内网络的分发页，GitHub 保留源码与 arm64 APK 渠道。
 - 下载卡文案在 `content.download.sources`，链接映射在 `DownloadSection.tsx` 的 `sourceLinks`；新增来源时同步三语、`DownloadSourceId`、链接映射和卡片样式。
-- 蒲公英作为国内分发页，不声称是官方镜像；版本与安装包信息以对应来源页面为准。
+- Google Play 版本由商店分发和更新；蒲公英作为国内分发页，不声称是官方镜像；GitHub 自分发版提供 arm64-v8a APK。版本与安装包信息以对应来源页面为准。
 
 逻辑：
 

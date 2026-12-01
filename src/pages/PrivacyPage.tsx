@@ -1,3 +1,4 @@
+import { legalUpdatedAt } from '../content/legal'
 import { useContent } from '../features/locale/useContent'
 import { useLocale } from '../features/locale/locale-context'
 import { legalPath } from '../i18n/routing'
@@ -14,7 +15,7 @@ export function PrivacyPage() {
       title={document.title}
       description={document.intro}
       path={legalPath(locale, 'privacy')}
-      updatedAt={formatDate('2026-09-08', locale)}
+      updatedAt={formatDate(legalUpdatedAt, locale)}
       translationNote={content.legal.translationNote}
     >
       <div className="space-y-8">
