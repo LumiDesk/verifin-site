@@ -11,7 +11,7 @@ export function ScreensSection() {
   const content = useContent()
 
   return (
-    <Section id="screens" tone="surface">
+    <Section id="screens">
       <Container>
         <SectionHeading
           align="center"

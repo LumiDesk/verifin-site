@@ -9,7 +9,7 @@ export function FaqSection() {
   const content = useContent()
 
   return (
-    <Section id="faq" tone="surface">
+    <Section id="faq">
       <Container>
         <div className="grid gap-12 lg:grid-cols-[0.72fr_1.28fr] lg:gap-16">
           <div>

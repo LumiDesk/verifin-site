@@ -10,7 +10,7 @@ function DataFlow() {
   const flow = content.privacy.flow
 
   return (
-    <div className="border border-line bg-canvas p-6">
+    <div className="border border-line bg-surface p-6">
       <div className="flex items-center gap-3">
         <span className="flex h-9 w-9 items-center justify-center border border-line text-muted">
           <Smartphone className="h-4 w-4" aria-hidden="true" />
@@ -49,7 +49,7 @@ export function PrivacySection() {
   const content = useContent()
 
   return (
-    <Section id="privacy" tone="surface">
+    <Section id="privacy">
       <Container>
         <div className="grid gap-12 lg:grid-cols-2 lg:items-center lg:gap-16">
           <div>

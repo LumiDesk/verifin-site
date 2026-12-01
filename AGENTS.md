@@ -108,15 +108,15 @@ src/
 
 ## 设计系统与主题
 
-视觉方向是黑白灰、1px 边框、等宽字体小标签与克制的留白；不使用渐变、彩色图标块、浮动卡片、背景光晕或大面积阴影。主按钮用 `bg-action text-canvas`（浅色黑底白字、深色白底黑字），卡片用 `border-line` + `bg-surface`，区块之间优先依赖 `Section` 的顶部 1px 分隔线。只有 Google Play 等必要品牌入口保留小面积强调。
+视觉方向是黑白灰、1px 边框、等宽字体小标签与克制的留白；不使用渐变、彩色图标块、浮动卡片、背景光晕或大面积阴影。主按钮用 `bg-action text-canvas`（浅色黑底白字、深色白底黑字），卡片用 `border-line` + `bg-surface`，区块之间优先依赖 `Section` 的顶部 1px 分隔线。**同一主题下全站统一使用页面 canvas，不允许深浅色交替的大区块**；只有卡片、面板和下载来源列表等局部容器使用 `bg-surface`。只有 Google Play 等必要品牌入口保留小面积强调。
 
 所有视觉令牌在 `src/styles/index.css`：
 
 - `:root` 定义浅色变量，`.dark` 定义深色变量。
 - `@theme inline` 把 `--canvas`、`--surface`、`--ink`、`--brand` 等映射成 Tailwind utilities。
-- 优先使用语义类：`bg-canvas`、`bg-surface`、`text-ink`、`text-muted`、`border-line`、`bg-ice`、`bg-night`。
-- 新组件不要写死 `bg-white` 或深浅色值；需要层次时用 `bg-surface` / `bg-ice` / `bg-night-card`。
-- `bg-night` 区块在两种主题下都保持深色，里面的小字要保证对比度（使用 `text-white/55` 或更高）。
+- 优先使用语义类：`bg-canvas`、`bg-surface`、`text-ink`、`text-muted`、`border-line`、`bg-ice`。
+- 新组件不要写死 `bg-white` 或深浅色值；需要层次时用 `bg-surface` / `bg-ice`。`bg-night` / `bg-night-card` 只用于手机边框和设备预览，不作为页面或 section 背景。
+- `Section` 不接收 tone，统一使用 `bg-canvas`；不要重新引入整块 `bg-night` 的展示区。
 
 主题行为：
 
@@ -154,7 +154,7 @@ src/
 - `public/screenshots/` 中每个页面保留 `home/assets/reports` 的 `-light.jpg` 和 `-dark.jpg` 两套，并保留对应的 `-sm.jpg` 590px 响应式版本。
 - 首屏和“界面”区块通过 `src/content/screenshots.ts` 的 `screenshotSrc(name, theme)` 选择明暗版本。
 - `PhoneFrame` 会自动生成 `srcSet`，浏览器按显示尺寸选择 590px 或 1180px。
-- 深色产品展示区 `DashboardSection` 固定使用 `reports-dark.jpg`，因为该区块本身就是深色。
+- `DashboardSection` 的产品截图随主题选择 `screenshotSrc('reports', resolvedTheme)`，不要固定 `reports-dark.jpg`。
 - 不要用 AI 生成的假界面替代真实应用截图。
 - 更换截图时保留原始比例；图片必须写 `width`/`height`，首屏主图使用 eager + high priority，其余懒加载。
 - 图片加载态由 `PhoneFrame` 统一处理：首次加载显示手机内骨架微光，主题切换时先预加载新图再交叉淡出旧图，不要在区块里重复实现。
