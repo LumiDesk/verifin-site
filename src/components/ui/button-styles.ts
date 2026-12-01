@@ -10,21 +10,20 @@ interface ButtonStyles {
 }
 
 const variantClasses: Record<ButtonVariant, string> = {
-  primary:
-    'bg-action text-white shadow-[0_10px_24px_-12px_rgb(52_110_219_/_0.75)] hover:bg-action-strong hover:shadow-[0_14px_28px_-12px_rgb(52_110_219_/_0.7)]',
-  secondary: 'border border-line bg-surface text-ink hover:border-ink/20 hover:bg-ice',
-  ghost: 'text-ink hover:bg-ink/5',
+  primary: 'bg-action text-canvas hover:bg-action-strong',
+  secondary: 'border border-line bg-canvas text-ink hover:border-ink/30 hover:bg-ice',
+  ghost: 'text-muted hover:bg-ice hover:text-ink',
 }
 
 const sizeClasses: Record<ButtonSize, string> = {
-  sm: 'h-9 px-4 text-sm',
-  md: 'h-11 px-5 text-sm',
-  lg: 'h-12 px-5 text-sm sm:px-6 sm:text-[0.9375rem]',
+  sm: 'h-8 px-3 text-xs',
+  md: 'h-10 px-4 text-sm',
+  lg: 'h-11 px-5 text-sm',
 }
 
 export function buttonStyles({ variant = 'primary', size = 'md', className }: ButtonStyles = {}) {
   return cn(
-    'inline-flex shrink-0 items-center justify-center gap-2 rounded-full font-semibold whitespace-nowrap transition-[background-color,border-color,color,box-shadow,transform] duration-200 select-none hover:-translate-y-px active:translate-y-0 motion-reduce:transition-none motion-reduce:hover:translate-y-0',
+    'inline-flex shrink-0 items-center justify-center gap-2 rounded-md font-medium whitespace-nowrap transition-colors duration-150 select-none disabled:pointer-events-none disabled:opacity-50',
     variantClasses[variant],
     sizeClasses[size],
     className,

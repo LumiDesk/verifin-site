@@ -4,9 +4,9 @@ import { cn } from '../../lib/cn'
 type SectionTone = 'canvas' | 'surface' | 'night'
 
 const toneClasses: Record<SectionTone, string> = {
-  canvas: 'bg-canvas',
-  surface: 'bg-surface',
-  night: 'bg-night text-white',
+  canvas: 'border-line bg-canvas',
+  surface: 'border-line bg-surface',
+  night: 'border-white/10 bg-night text-white',
 }
 
 interface SectionProps extends HTMLAttributes<HTMLElement> {
@@ -15,6 +15,9 @@ interface SectionProps extends HTMLAttributes<HTMLElement> {
 
 export function Section({ tone = 'canvas', className, ...props }: SectionProps) {
   return (
-    <section className={cn('py-20 sm:py-24 lg:py-32', toneClasses[tone], className)} {...props} />
+    <section
+      className={cn('border-t py-16 sm:py-20 lg:py-24', toneClasses[tone], className)}
+      {...props}
+    />
   )
 }

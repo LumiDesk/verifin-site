@@ -4,9 +4,9 @@ import { cn } from '../../lib/cn'
 type BadgeTone = 'default' | 'mint' | 'night'
 
 const toneClasses: Record<BadgeTone, string> = {
-  default: 'border-line bg-surface text-muted',
-  mint: 'border-mint/20 bg-mint/10 text-mint-ink',
-  night: 'border-white/10 bg-white/[0.06] text-white/70',
+  default: 'border-line text-muted',
+  mint: 'border-brand/30 text-brand',
+  night: 'border-white/20 text-white/60',
 }
 
 interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
@@ -17,7 +17,7 @@ export function Badge({ tone = 'default', className, ...props }: BadgeProps) {
   return (
     <span
       className={cn(
-        'inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium',
+        'inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[11px] font-medium',
         toneClasses[tone],
         className,
       )}

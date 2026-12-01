@@ -27,85 +27,62 @@
   --font-sans:
     'Inter Variable', 'PingFang SC', 'Hiragino Sans', 'Hiragino Sans GB', 'Yu Gothic',
     'Microsoft YaHei', 'Noto Sans JP', 'Noto Sans SC', sans-serif;
+  --font-mono: 'SFMono-Regular', 'SF Mono', 'Roboto Mono', 'Liberation Mono', Menlo, monospace;
 
-  --radius-card: 1.5rem;
-  --radius-panel: 1.75rem;
-  --shadow-soft: 0 24px 60px -32px rgb(21 25 34 / 0.28);
-  --shadow-phone: 0 40px 80px -36px rgb(16 19 24 / 0.55);
-
-  --animate-float: float 8s ease-in-out infinite;
-  --animate-fade-up: fade-up 700ms cubic-bezier(0.22, 0.61, 0.36, 1) both;
-
-  @keyframes float {
-    0%,
-    100% {
-      transform: translateY(0);
-    }
-    50% {
-      transform: translateY(-8px);
-    }
-  }
-
-  @keyframes fade-up {
-    from {
-      opacity: 0;
-      transform: translateY(16px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
+  --radius-card: 0.5rem;
+  --radius-panel: 0.75rem;
+  --shadow-soft: none;
+  --shadow-phone: none;
 }
 
 :root {
-  --canvas: #f7f8f6;
-  --surface: #ffffff;
-  --ink: #151922;
-  --muted: #5f6878;
-  --line: #e4e9f1;
-  --brand: #346edb;
-  --action: #346edb;
-  --action-strong: #2457be;
-  --sky: #49b1f5;
-  --mint: #00c4b6;
-  --mint-ink: #087a70;
-  --iris: #7c53d0;
-  --ice: #eef4fb;
-  --income: #12b8a6;
-  --expense: #e84d6a;
-  --coffee: #a5642f;
-  --coffee-soft: #faf0e6;
-  --night: #101318;
-  --night-card: #1a1f27;
+  --canvas: #ffffff;
+  --surface: #fafafa;
+  --ink: #000000;
+  --muted: #666666;
+  --line: #eaeaea;
+  --brand: #0068d6;
+  --action: #000000;
+  --action-strong: #333333;
+  --sky: #737373;
+  --mint: #737373;
+  --mint-ink: #404040;
+  --iris: #737373;
+  --ice: #f5f5f5;
+  --income: #737373;
+  --expense: #737373;
+  --coffee: #737373;
+  --coffee-soft: #f5f5f5;
+  --night: #000000;
+  --night-card: #0a0a0a;
 }
 
 .dark {
-  --canvas: #0d1117;
-  --surface: #151a22;
-  --ink: #f2f5f9;
-  --muted: #9aa5b4;
-  --line: #29313d;
-  --brand: #7aa3f5;
-  --action: #2f66d0;
-  --action-strong: #3b76e8;
-  --sky: #6cc4ff;
-  --mint: #2dd4bf;
-  --mint-ink: #5eead4;
-  --iris: #a78bfa;
-  --ice: #1b2431;
-  --income: #34d3c1;
-  --expense: #ff7189;
-  --coffee: #e8b27b;
-  --coffee-soft: #352718;
-  --night: #070a0f;
-  --night-card: #121821;
+  --canvas: #000000;
+  --surface: #0a0a0a;
+  --ink: #ededed;
+  --muted: #a1a1a1;
+  --line: #262626;
+  --brand: #7aa2ff;
+  --action: #ededed;
+  --action-strong: #ffffff;
+  --sky: #a3a3a3;
+  --mint: #a3a3a3;
+  --mint-ink: #d4d4d4;
+  --iris: #a3a3a3;
+  --ice: #161616;
+  --income: #a3a3a3;
+  --expense: #a3a3a3;
+  --coffee: #a3a3a3;
+  --coffee-soft: #161616;
+  --night: #000000;
+  --night-card: #0a0a0a;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 6rem;
+    scroll-padding-top: 5rem;
     scrollbar-width: none;
     -ms-overflow-style: none;
     color-scheme: light;
@@ -137,11 +114,11 @@
   }
 
   ::selection {
-    background: rgb(52 110 219 / 0.16);
+    background: rgb(0 104 214 / 0.18);
   }
 
   .dark ::selection {
-    background: rgb(122 163 245 / 0.28);
+    background: rgb(122 162 255 / 0.3);
   }
 
   :focus-visible {
@@ -155,43 +132,12 @@
   }
 }
 
-.hero-grid {
-  background-image:
-    linear-gradient(to right, color-mix(in srgb, var(--ink) 5%, transparent) 1px, transparent 1px),
-    linear-gradient(to bottom, color-mix(in srgb, var(--ink) 5%, transparent) 1px, transparent 1px);
-  background-size: 48px 48px;
-  mask-image: radial-gradient(ellipse 74% 62% at 50% 0%, black 16%, transparent 78%);
-  -webkit-mask-image: radial-gradient(ellipse 74% 62% at 50% 0%, black 16%, transparent 78%);
-  opacity: 0.5;
-}
-
-.dark .hero-grid {
-  background-image:
-    linear-gradient(to right, color-mix(in srgb, var(--ink) 8%, transparent) 1px, transparent 1px),
-    linear-gradient(to bottom, color-mix(in srgb, var(--ink) 8%, transparent) 1px, transparent 1px);
-  opacity: 0.35;
-}
-
-.hero-atmosphere {
-  background:
-    radial-gradient(58% 58% at 14% 8%, rgb(73 177 245 / 0.18), transparent 72%),
-    radial-gradient(52% 52% at 88% 12%, rgb(124 83 208 / 0.11), transparent 72%),
-    radial-gradient(48% 48% at 58% 82%, rgb(0 196 182 / 0.09), transparent 70%);
-}
-
-.dark .hero-atmosphere {
-  background:
-    radial-gradient(58% 58% at 14% 8%, rgb(73 177 245 / 0.14), transparent 72%),
-    radial-gradient(52% 52% at 88% 12%, rgb(124 83 208 / 0.13), transparent 72%),
-    radial-gradient(48% 48% at 58% 82%, rgb(0 196 182 / 0.1), transparent 70%);
-}
-
 details[open] .faq-chevron {
   transform: rotate(180deg);
 }
 
 details[open] > p {
-  animation: faq-in 180ms cubic-bezier(0.22, 0.61, 0.36, 1);
+  animation: faq-in 160ms ease-out;
 }
 
 .screens-rail {
@@ -225,50 +171,32 @@ details[open] > p {
 
 .menu-pop {
   transform-origin: top right;
-  animation: menu-pop 160ms cubic-bezier(0.22, 0.61, 0.36, 1);
+  animation: menu-pop 140ms ease-out;
 }
 
 .screenshot-outgoing {
-  animation: screenshot-out 300ms ease-out forwards;
+  animation: screenshot-out 240ms ease-out forwards;
   pointer-events: none;
 }
 
-.image-skeleton {
-  overflow: hidden;
-}
-
-.image-skeleton::after {
-  position: absolute;
-  inset: 0;
-  content: '';
-  background: linear-gradient(
-    105deg,
-    transparent 28%,
-    rgb(255 255 255 / 0.08) 46%,
-    transparent 64%
-  );
-  transform: translateX(-100%);
-  animation: image-shimmer 1.4s ease-in-out infinite;
-}
-
 dialog[open] {
-  animation: dialog-in 220ms cubic-bezier(0.22, 0.61, 0.36, 1);
+  animation: dialog-in 180ms ease-out;
 }
 
 dialog[open]::backdrop {
-  animation: backdrop-in 220ms ease-out;
+  animation: backdrop-in 180ms ease-out;
 }
 
 ::view-transition-old(root),
 ::view-transition-new(root) {
-  animation-duration: 280ms;
-  animation-timing-function: cubic-bezier(0.22, 0.61, 0.36, 1);
+  animation-duration: 200ms;
+  animation-timing-function: ease-out;
 }
 
 @keyframes menu-pop {
   from {
     opacity: 0;
-    transform: translateY(-4px) scale(0.98);
+    transform: translateY(-4px);
   }
 }
 
@@ -278,23 +206,16 @@ dialog[open]::backdrop {
   }
 }
 
-@keyframes image-shimmer {
-  to {
-    transform: translateX(100%);
-  }
-}
-
 @keyframes faq-in {
   from {
     opacity: 0;
-    transform: translateY(-3px);
   }
 }
 
 @keyframes dialog-in {
   from {
     opacity: 0;
-    transform: translateY(8px);
+    transform: translateY(6px);
   }
 }
 

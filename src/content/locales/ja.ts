@@ -253,9 +253,9 @@ export const ja = {
     product: 'Veri Fin for Android',
     productTagline: 'ローカル優先 · 完全無料',
     labels: {
-      latest: '最新安定版',
+      latest: 'GitHub 最新安定版',
       published: '公開日',
-      size: 'パッケージ',
+      size: 'APKサイズ',
       arch: 'アーキテクチャ',
     },
     archValue: 'arm64-v8a',

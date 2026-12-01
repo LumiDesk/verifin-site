@@ -47,7 +47,7 @@ export function Footer() {
   ]
 
   return (
-    <footer className="border-t border-line bg-surface">
+    <footer className="border-t border-line bg-canvas">
       <Container className="py-14 sm:py-16">
         <div className="grid gap-12 lg:grid-cols-[1.15fr_1.85fr]">
           <div>
@@ -69,7 +69,9 @@ export function Footer() {
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-3">
             {footerGroups.map((group) => (
               <div key={group.title}>
-                <h2 className="text-xs font-semibold tracking-[0.12em] text-ink">{group.title}</h2>
+                <h2 className="font-mono text-[11px] font-medium tracking-[0.16em] text-muted uppercase">
+                  {group.title}
+                </h2>
                 <ul className="mt-4 space-y-3">
                   {group.links.map((link) => (
                     <li key={link.label}>

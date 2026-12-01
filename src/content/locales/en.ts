@@ -260,9 +260,9 @@ export const en = {
     product: 'Veri Fin for Android',
     productTagline: 'Local-first · Completely free',
     labels: {
-      latest: 'Latest stable',
+      latest: 'GitHub latest',
       published: 'Published',
-      size: 'Package',
+      size: 'APK size',
       arch: 'Architecture',
     },
     archValue: 'arm64-v8a',

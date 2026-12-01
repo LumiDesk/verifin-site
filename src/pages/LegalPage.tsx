@@ -47,7 +47,7 @@ export function LegalPage({
           {content.legal.updatedLabel}: {updatedAt}
         </p>
         {translationNote ? (
-          <p className="mt-6 rounded-2xl border border-line bg-surface px-4 py-3 text-xs leading-6 text-muted">
+          <p className="mt-6 rounded-md border border-line bg-surface px-4 py-3 text-xs leading-6 text-muted">
             {translationNote}
           </p>
         ) : null}

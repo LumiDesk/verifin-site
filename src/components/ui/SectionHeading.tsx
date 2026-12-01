@@ -22,18 +22,16 @@ export function SectionHeading({
       {eyebrow ? (
         <p
           className={cn(
-            'inline-flex items-center gap-2 text-xs font-semibold tracking-[0.14em]',
-            inverted ? 'text-mint' : 'text-brand',
-            align === 'center' && 'justify-center',
+            'font-mono text-[11px] font-medium tracking-[0.18em] uppercase',
+            inverted ? 'text-white/50' : 'text-muted',
           )}
         >
-          <span className="h-px w-5 bg-current opacity-50" aria-hidden="true" />
           {eyebrow}
         </p>
       ) : null}
       <h2
         className={cn(
-          'mt-3 text-[2rem] leading-[1.15] font-extrabold tracking-[-0.03em] text-balance sm:text-[2.5rem] lg:text-[3rem]',
+          'mt-3 text-[2rem] leading-[1.08] font-semibold tracking-[-0.04em] text-balance sm:text-[2.5rem] lg:text-[3rem]',
           inverted ? 'text-white' : 'text-ink',
         )}
       >
@@ -42,8 +40,8 @@ export function SectionHeading({
       {description ? (
         <p
           className={cn(
-            'mt-5 text-base leading-8 sm:text-lg',
-            inverted ? 'text-white/65' : 'text-muted',
+            'mt-4 text-base leading-7 sm:text-lg sm:leading-8',
+            inverted ? 'text-white/60' : 'text-muted',
           )}
         >
           {description}

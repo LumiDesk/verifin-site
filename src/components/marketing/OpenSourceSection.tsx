@@ -20,11 +20,11 @@ export function OpenSourceSection() {
         />
 
         <div className="mt-12 grid gap-4 lg:grid-cols-2">
-          <article className="flex flex-col rounded-panel border border-line bg-surface p-7 transition-[border-color,box-shadow,transform] duration-300 hover:-translate-y-1 hover:border-brand/20 hover:shadow-soft motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:p-9">
-            <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-ice text-brand">
-              <GitBranch className="h-5 w-5" aria-hidden="true" />
+          <article className="flex flex-col border border-line bg-surface p-7 transition-colors hover:border-ink/25 sm:p-9">
+            <span className="inline-flex h-10 w-10 items-center justify-center border border-line text-muted">
+              <GitBranch className="h-4 w-4" aria-hidden="true" />
             </span>
-            <h3 className="mt-6 text-xl font-bold tracking-[-0.02em] text-ink">
+            <h3 className="mt-7 text-xl font-semibold tracking-[-0.02em] text-ink">
               {content.openSource.codeTitle}
             </h3>
             <p className="mt-3 flex-1 text-sm leading-7 text-muted">
@@ -41,11 +41,11 @@ export function OpenSourceSection() {
             </ButtonLink>
           </article>
 
-          <article className="flex flex-col rounded-panel border border-line bg-surface p-7 transition-[border-color,box-shadow,transform] duration-300 hover:-translate-y-1 hover:border-coffee/25 hover:shadow-soft motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:p-9">
-            <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-coffee-soft text-coffee">
-              <Coffee className="h-5 w-5" aria-hidden="true" />
+          <article className="flex flex-col border border-line bg-surface p-7 transition-colors hover:border-ink/25 sm:p-9">
+            <span className="inline-flex h-10 w-10 items-center justify-center border border-line text-muted">
+              <Coffee className="h-4 w-4" aria-hidden="true" />
             </span>
-            <h3 className="mt-6 text-xl font-bold tracking-[-0.02em] text-ink">
+            <h3 className="mt-7 text-xl font-semibold tracking-[-0.02em] text-ink">
               {content.openSource.supportTitle}
             </h3>
             <p className="mt-3 flex-1 text-sm leading-7 text-muted">

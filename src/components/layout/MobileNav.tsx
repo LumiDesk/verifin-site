@@ -60,10 +60,10 @@ export function MobileNav({ open, onClose }: MobileNavProps) {
         event.preventDefault()
         onClose()
       }}
-      className="m-0 h-dvh max-h-none w-full max-w-none bg-canvas p-0 text-ink backdrop:bg-ink/30 lg:hidden"
+      className="m-0 h-dvh max-h-none w-full max-w-none bg-canvas p-0 text-ink backdrop:bg-black/40 lg:hidden"
     >
       <div className="flex min-h-dvh flex-col">
-        <div className="flex h-16 items-center justify-between px-5">
+        <div className="flex h-16 items-center justify-between border-b border-line px-5">
           <Logo onClick={onClose} />
           <div className="flex items-center gap-1">
             <LanguageToggle />
@@ -72,20 +72,20 @@ export function MobileNav({ open, onClose }: MobileNavProps) {
               type="button"
               onClick={onClose}
               aria-label={content.header.menuClose}
-              className="inline-flex h-11 w-11 items-center justify-center rounded-full text-ink transition-colors hover:bg-ink/5"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-md text-ink transition-colors hover:bg-ice"
             >
               <X className="h-5 w-5" aria-hidden="true" />
             </button>
           </div>
         </div>
 
-        <nav className="flex flex-1 flex-col gap-1 px-5 pt-6" aria-label={content.header.mobileNav}>
+        <nav className="flex flex-1 flex-col px-5 py-4" aria-label={content.header.mobileNav}>
           {navItems.map((item) => (
             <Link
               key={item.href}
               to={item.href}
               onClick={onClose}
-              className="rounded-2xl px-4 py-4 text-2xl font-semibold tracking-[-0.02em] transition-colors hover:bg-ice"
+              className="border-b border-line py-4 text-xl font-medium tracking-[-0.02em] transition-colors hover:text-muted"
             >
               {item.label}
             </Link>
@@ -95,7 +95,7 @@ export function MobileNav({ open, onClose }: MobileNavProps) {
             target="_blank"
             rel="noreferrer"
             onClick={onClose}
-            className="rounded-2xl px-4 py-4 text-2xl font-semibold tracking-[-0.02em] transition-colors hover:bg-ice"
+            className="border-b border-line py-4 text-xl font-medium tracking-[-0.02em] transition-colors hover:text-muted"
           >
             GitHub
           </a>

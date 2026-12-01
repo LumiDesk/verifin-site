@@ -247,9 +247,9 @@ export const zh = {
     product: 'Veri Fin for Android',
     productTagline: '本地优先 · 完全免费',
     labels: {
-      latest: '最新稳定版',
+      latest: 'GitHub 最新版',
       published: '发布时间',
-      size: '安装包',
+      size: 'APK 大小',
       arch: '架构',
     },
     archValue: 'arm64-v8a',

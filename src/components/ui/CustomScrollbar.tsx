@@ -269,8 +269,8 @@ export function CustomScrollbar() {
           onPointerUp={finishDrag}
           onPointerCancel={finishDrag}
           className={cn(
-            'absolute right-1 w-1.5 rounded-full bg-ink/25 shadow-[0_2px_8px_rgb(0_0_0_/_0.18)] transition-[background-color,transform] duration-200 group-hover:scale-x-125 group-hover:bg-brand/70',
-            dragging && 'scale-x-125 cursor-grabbing bg-brand/80',
+            'absolute right-1 w-1.5 rounded-full bg-ink/25 transition-colors duration-200 group-hover:bg-brand/70',
+            dragging && 'cursor-grabbing bg-brand/80',
             !dragging && 'cursor-grab',
           )}
           style={{

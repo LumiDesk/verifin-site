@@ -28,9 +28,11 @@ export function ScreensSection() {
                 alt={screen.alt}
                 className="mx-auto w-[210px] sm:w-[225px]"
               />
-              <figcaption className="mt-5 text-center">
-                <p className="text-sm font-semibold text-ink">{screen.label}</p>
-                <p className="mt-1 text-xs text-muted">{screen.description}</p>
+              <figcaption className="mt-5 border-t border-line pt-4 text-center">
+                <p className="font-mono text-[11px] tracking-[0.12em] text-muted uppercase">
+                  {screen.label}
+                </p>
+                <p className="mt-1 text-xs leading-5 text-muted">{screen.description}</p>
               </figcaption>
             </figure>
           ))}

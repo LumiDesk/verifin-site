@@ -88,7 +88,7 @@ export function MenuPopover({
         aria-haspopup="menu"
         aria-expanded={open}
         title={triggerLabel}
-        className="inline-flex h-11 w-11 items-center justify-center rounded-full text-muted transition-colors hover:bg-ice hover:text-ink"
+        className="inline-flex h-9 w-9 items-center justify-center rounded-md text-muted transition-colors hover:bg-ice hover:text-ink"
       >
         <TriggerIcon className="h-[1.05rem] w-[1.05rem]" aria-hidden="true" />
       </button>
@@ -120,7 +120,7 @@ export function MenuPopover({
               setOpen(false)
             }
           }}
-          className="menu-pop absolute top-full right-0 z-50 mt-2 w-48 rounded-2xl border border-line bg-surface p-1.5 shadow-soft"
+          className="menu-pop absolute top-full right-0 z-50 mt-2 w-48 rounded-lg border border-line bg-canvas p-1"
         >
           {options.map((option) => {
             const Icon = option.icon
@@ -139,7 +139,7 @@ export function MenuPopover({
                   requestAnimationFrame(() => triggerRef.current?.focus({ preventScroll: true }))
                 }}
                 className={cn(
-                  'flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-left text-sm transition-colors hover:bg-ice focus-visible:bg-ice',
+                  'flex w-full items-center gap-2.5 rounded-md px-3 py-2 text-left text-sm transition-colors hover:bg-ice focus-visible:bg-ice',
                   selected ? 'bg-ice text-ink' : 'text-muted',
                 )}
               >

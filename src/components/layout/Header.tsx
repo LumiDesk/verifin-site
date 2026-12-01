@@ -1,11 +1,10 @@
 import { Menu } from 'lucide-react'
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { site } from '../../content/site'
 import { useContent } from '../../features/locale/useContent'
 import { useLocale } from '../../features/locale/locale-context'
 import { homePath } from '../../i18n/routing'
-import { cn } from '../../lib/cn'
 import { buttonStyles } from '../ui/button-styles'
 import { Container } from '../ui/Container'
 import { GitHubIcon } from '../ui/GitHubIcon'
@@ -23,29 +22,14 @@ const navEntries = [
 ] as const
 
 export function Header() {
-  const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   const { locale } = useLocale()
   const content = useContent()
   const home = homePath(locale)
 
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8)
-    onScroll()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
-
   return (
     <>
-      <header
-        className={cn(
-          'sticky top-0 z-40 border-b bg-canvas/85 backdrop-blur-xl transition-[border-color,box-shadow,background-color] duration-300',
-          scrolled
-            ? 'border-line shadow-[0_10px_30px_-24px_rgb(21_25_34_/_0.45)]'
-            : 'border-transparent',
-        )}
-      >
+      <header className="sticky top-0 z-40 border-b border-line bg-canvas">
         <Container className="flex h-16 items-center justify-between gap-3 sm:gap-4 lg:gap-6">
           <Logo />
 
@@ -54,14 +38,14 @@ export function Header() {
               <Link
                 key={item.key}
                 to={`${home}#${item.hash}`}
-                className="rounded-full px-3 py-2 text-sm font-medium text-muted transition-colors hover:bg-ice hover:text-ink"
+                className="rounded-md px-3 py-2 text-sm text-muted transition-colors hover:bg-ice hover:text-ink"
               >
                 {content.nav[item.key]}
               </Link>
             ))}
           </nav>
 
-          <div className="hidden items-center gap-2 lg:flex">
+          <div className="hidden items-center gap-1 lg:flex">
             <LanguageToggle />
             <ThemeToggle />
             <a
@@ -69,16 +53,16 @@ export function Header() {
               target="_blank"
               rel="noreferrer"
               aria-label={content.header.github}
-              className="inline-flex h-11 w-11 items-center justify-center rounded-full text-muted transition-colors hover:bg-ice hover:text-ink"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-md text-muted transition-colors hover:bg-ice hover:text-ink"
             >
-              <GitHubIcon className="h-[1.1rem] w-[1.1rem]" />
+              <GitHubIcon className="h-4 w-4" />
             </a>
             <Link to={`${home}#download`} className={buttonStyles({ size: 'sm' })}>
               {content.header.download}
             </Link>
           </div>
 
-          <div className="flex items-center gap-2 lg:hidden">
+          <div className="flex items-center gap-1 lg:hidden">
             <LanguageToggle />
             <ThemeToggle />
             <Link
@@ -92,7 +76,7 @@ export function Header() {
               onClick={() => setMenuOpen(true)}
               aria-label={content.header.menuOpen}
               aria-expanded={menuOpen}
-              className="inline-flex h-11 w-11 items-center justify-center rounded-full text-ink transition-colors hover:bg-ice"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-md text-ink transition-colors hover:bg-ice"
             >
               <Menu className="h-5 w-5" aria-hidden="true" />
             </button>

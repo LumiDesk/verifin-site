@@ -92,18 +92,10 @@ export function PhoneFrame({
   }, [displayed, setLoaded])
 
   return (
-    <div
-      className={cn(
-        'rounded-[2.2rem] border-[5px] border-night bg-night p-[3px] shadow-phone',
-        className,
-      )}
-    >
-      <div className="relative aspect-[1180/2556] overflow-hidden rounded-[1.85rem] bg-night">
+    <div className={cn('rounded-[2rem] border-[4px] border-night bg-night p-[3px]', className)}>
+      <div className="relative aspect-[1180/2556] overflow-hidden rounded-[1.65rem] bg-night">
         {!loaded ? (
-          <div
-            aria-hidden="true"
-            className="image-skeleton absolute inset-0 bg-[linear-gradient(145deg,#171c24_0%,#0d1117_48%,#1b2431_100%)]"
-          >
+          <div aria-hidden="true" className="image-skeleton absolute inset-0 bg-night-card">
             <div className="absolute inset-0 flex items-center justify-center">
               <img
                 src="/brand/verifin-icon.svg"

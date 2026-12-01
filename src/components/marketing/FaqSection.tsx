@@ -11,7 +11,7 @@ export function FaqSection() {
   return (
     <Section id="faq" tone="surface">
       <Container>
-        <div className="grid gap-12 lg:grid-cols-[0.72fr_1.28fr] lg:gap-20">
+        <div className="grid gap-12 lg:grid-cols-[0.72fr_1.28fr] lg:gap-16">
           <div>
             <SectionHeading
               eyebrow={content.faq.eyebrow}
@@ -31,17 +31,17 @@ export function FaqSection() {
             </p>
           </div>
 
-          <div className="divide-y divide-line border-y border-line">
+          <div className="border-t border-line">
             {content.faq.items.map((faq) => (
-              <details key={faq.question} className="group py-5">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 rounded-sm text-left text-base font-semibold text-ink transition-colors hover:text-brand [&::-webkit-details-marker]:hidden">
+              <details key={faq.question} className="group border-b border-line">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 text-left text-sm font-medium text-ink transition-colors hover:text-muted [&::-webkit-details-marker]:hidden">
                   {faq.question}
                   <ChevronDown
                     className="faq-chevron h-4 w-4 shrink-0 text-muted transition-transform duration-200"
                     aria-hidden="true"
                   />
                 </summary>
-                <p className="pt-3 pr-8 text-sm leading-7 text-muted">{faq.answer}</p>
+                <p className="pr-8 pb-4 text-sm leading-6 text-muted">{faq.answer}</p>
               </details>
             ))}
           </div>

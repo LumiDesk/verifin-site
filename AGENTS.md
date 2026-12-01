@@ -108,6 +108,8 @@ src/
 
 ## 设计系统与主题
 
+视觉方向是黑白灰、1px 边框、等宽字体小标签与克制的留白；不使用渐变、彩色图标块、浮动卡片、背景光晕或大面积阴影。主按钮用 `bg-action text-canvas`（浅色黑底白字、深色白底黑字），卡片用 `border-line` + `bg-surface`，区块之间优先依赖 `Section` 的顶部 1px 分隔线。只有 Google Play 等必要品牌入口保留小面积强调。
+
 所有视觉令牌在 `src/styles/index.css`：
 
 - `:root` 定义浅色变量，`.dark` 定义深色变量。
